@@ -1,0 +1,51 @@
+# pubsync configuration
+
+[settings]
+# Uppsala's own DiVA portal; www.diva-portal.org would also return records
+# registered by other universities (duplicates without UU organisation labels).
+diva_export_url = "https://uu.diva-portal.org/smash/export.jsf"
+diva_record_url = "https://uu.diva-portal.org/smash/record.jsf?pid="
+contact_email   = ""          # put your address here; sent in the User-Agent to DBLP/DiVA
+min_year        = 0           # ignore DBLP entries before this year (per-person override possible)
+skip_dblp_types = ["informal", "withdrawn", "data"]   # CoRR preprints, withdrawn, artifacts
+org_scope       = "person"    # "person": the person's own affiliation must carry the labels
+                              # "record": any author's affiliation is enough
+title_similarity = 0.88       # fuzzy title-match threshold (0..1)
+request_delay_seconds = 2.0   # pause between requests to the same server
+
+# Organisations every DiVA record must carry. A record passes a requirement
+# if one of the names (English or Swedish) or DiVA organisation ids appears
+# in the affiliation. Run `pubsync.py persons.toml --list-orgs` to see the
+# exact names DiVA uses.
+[[required_org]]
+label = "Computer Systems"
+names = ["Computer Systems", "Datorteknik"]
+ids   = []
+
+[[required_org]]
+label = "Division of Computer Systems"
+names = ["Division of Computer Systems", "Avdelningen för datorteknik"]
+ids   = []
+
+# ---------------------------------------------------------------- persons
+# dblp_pid        : from the DBLP URL, e.g. https://dblp.org/pid/79/5611.html -> "79/5611"
+# diva_person_id  : recommended. In DiVA, open a record, click the person's name;
+#                   the URL then contains  "personId":"authority-person:NNNN" -> use that value.
+# diva_query      : fallback free-text search if no person id is known; hits that do
+#                   not list the person as author are ignored automatically.
+# diva_names      : how the person appears in DiVA ("Family, Given"); defaults to `name`.
+# Optional: min_year, max_year, ignore_dblp_keys = [...], ignore_diva_pids = [...],
+#           dblp_xml_file / diva_csv_file to use manually downloaded files instead.
+
+[[person]]
+name       = "Philipp Rümmer"
+dblp_pid   = "79/5611"
+diva_query = "philipp rümmer"
+# diva_person_id = "authority-person:XXXXX"
+diva_names = ["Rümmer, Philipp"]
+# ignore_dblp_keys = ["conf/xyz/Ruemmer05"]
+
+# [[person]]
+# name = "Another Person"
+# dblp_pid = "00/0000"
+# diva_person_id = "authority-person:YYYYY"
